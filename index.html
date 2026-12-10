@@ -317,6 +317,9 @@ const projects = [
   {t:"AfyaPulse Check", cat:"ai", role:"Founder and builder", st:"Building",
    d:"AI-powered weekly check-in calls for people living with hypertension and diabetes. Each call turns into a structured report the hospital can act on.",
    tags:["AI voice","Health","Hospital reports"], live:"https://acquahhh.github.io/afyapulse-check/"},
+  {t:"Acquah Travel", cat:"web", role:"Solo build", st:"Live",
+   d:"A flight booking site: search for flights, pick a cabin class and book a ticket, deployed on my own cloud server.",
+   tags:["Flight booking","Full stack","AWS"], live:"http://18.130.219.94"},
   {t:"Personal WhatsApp AI assistant", cat:"ai", role:"Solo build", st:"Built",
    d:"A WhatsApp assistant built from scratch with semantic search over its own knowledge base, an escalation queue, draft approvals and a full admin dashboard.",
    tags:["FastAPI","React","Supabase + pgvector","WhatsApp API"], repo:"acquahhh/enock-whatsapp-ai"},
@@ -356,7 +359,7 @@ if (!cats.some(c => c[0] === cur)) cur = 'all';
 function render(){
   filters.innerHTML = cats.map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${n}</button>`).join('');
   const list = projects.filter(p => cur === 'all' || p.cat === cur);
-  grid.innerHTML = list.map(p => `<article class="proj">${p.live ? `<a href="${esc(p.live)}" aria-label="Open ${esc(p.t)}">${preview(p)}</a>` : preview(p)}<div class="body"><span class="status${p.st === 'Built' ? ' done' : ''}">${esc(p.st)}</span><h3>${esc(p.t)}</h3><div class="role">${esc(p.role)}</div><p>${esc(p.d)}</p>${p.live ? `<a class="repo" href="${esc(p.live)}">Visit live site →</a>` : ''}${p.repo ? `<a class="repo" href="https://github.com/${esc(p.repo)}">github.com/${esc(p.repo)}</a>` : ''}<div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div></div></article>`).join('');
+  grid.innerHTML = list.map(p => `<article class="proj">${p.live ? `<a href="${esc(p.live)}" aria-label="Open ${esc(p.t)}">${preview(p)}</a>` : preview(p)}<div class="body"><span class="status${p.st === 'Built' || p.st === 'Live' ? ' done' : ''}">${esc(p.st)}</span><h3>${esc(p.t)}</h3><div class="role">${esc(p.role)}</div><p>${esc(p.d)}</p>${p.live ? `<a class="repo" href="${esc(p.live)}">Visit live site →</a>` : ''}${p.repo ? `<a class="repo" href="https://github.com/${esc(p.repo)}">github.com/${esc(p.repo)}</a>` : ''}<div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div></div></article>`).join('');
   empty.style.display = list.length ? 'none' : 'block';
   grid.querySelectorAll('.proj').forEach((c, i) => { c.classList.add('enter'); c.style.animationDelay = (i * 70) + 'ms'; });
 }
