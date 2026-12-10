@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enock Acquah Adomanu</title>
+<meta name="claude:search" content="A personal portfolio website for a software engineering student and founder. Visitors read a short introduction, a time-scale strip of roles and studies, filterable project cards with generated print-style artwork, experience, skills, certifications and contact links. Bold red and black poster look with clean sans type, in the style of a developer portfolio or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a builder's personal site, confident and warm, not corporate
+   IDEA   a printed wax-cloth workshop sheet from Accra to Kigali: flat red field, black ink, stamped motifs
+   PICTURE a true-time-scale strip of every role and study, 2023 to 2028, with a "today" pin; each project gets its own stamped print
+   COLOUR white ground, signal red #d93a26 field, black ink, gold #f2b705 accent only for "now"
+   TYPE   Archivo 900 display + Inter text
+   LAYOUT red band with name across the top, timeline strip full width beneath; phone: name, strip, links */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#110c0a);--ink:light-dark(#141010,#f6efe9);--mute:light-dark(#5b5350,#b7aba4);--red:light-dark(#d93a26,#e04a35);--redink:#fff;--gold:#f2b705;--line:light-dark(#e7dfda,#2d2320);--card:light-dark(#faf6f3,#1a1311)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px);font-weight:900}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6) rotate(-8deg)}70%{transform:scale(1.05) rotate(2deg)}100%{opacity:1;transform:none}}
+@keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-60px,-60px)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(242,183,5,.7)}50%{box-shadow:0 0 0 8px rgba(242,183,5,0)}}
+.hero h1,.hero .lede,.hero .ctas,.facts li{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+.hero .lede{animation-delay:.15s}.hero .ctas{animation-delay:.3s}
+.facts li:nth-child(1){animation-delay:.35s}.facts li:nth-child(2){animation-delay:.42s}.facts li:nth-child(3){animation-delay:.49s}.facts li:nth-child(4){animation-delay:.56s}.facts li:nth-child(5){animation-delay:.63s}
+.photo{animation:pop .9s .2s cubic-bezier(.2,.8,.2,1) both;transition:transform .3s,box-shadow .3s}
+.photo:hover{transform:translate(-4px,-4px);box-shadow:14px 14px 0 #141010}
+.hero svg.print g{animation:drift 18s linear infinite alternate}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.tl .bar{clip-path:inset(0 100% 0 0)}
+.tl.in .bar{animation:grow 1s cubic-bezier(.2,.8,.2,1) forwards}
+.tl .bar.open::after{animation:pulse 2s 1.4s infinite}
+.today{transform:scaleY(0);transform-origin:top;transition:transform .6s 1s}
+.tl.in .today{transform:none}
+.proj{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,opacity .5s}
+.proj:hover{transform:translateY(-6px);box-shadow:8px 8px 0 var(--red)}
+.proj .shot img,.proj>svg,.proj .shot>svg,.proj>a svg{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.proj:hover .shot img,.proj:hover>svg,.proj:hover .shot>svg,.proj:hover>a svg{transform:scale(1.06)}
+.proj.enter{animation:up .55s cubic-bezier(.2,.8,.2,1) both}
+.skills li{transition:background .2s,color .2s,transform .2s}
+.skills li:hover{background:var(--gold);color:#141010;transform:translateY(-2px)}
+.btn{transition:transform .15s,background .2s,color .2s}
+.hero .ctas .btn:not(.solid):hover{background:#fff;color:var(--red)}
+@media (prefers-reduced-motion:reduce){.rv,.tl .bar,.today{opacity:1!important;transform:none!important;clip-path:none!important}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--red);color:var(--redink);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;min-height:60px}
+nav .mark{font:900 20px Archivo,sans-serif;text-decoration:none;margin-right:auto}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav .links a{text-decoration:none;font-weight:500;padding:8px 0}
+nav .links a:hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:600px){nav .links{gap:2px 14px;font-size:15px;padding-bottom:8px}}
+</style>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top">Acquah.</a>
+    <div class="links">
+      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<style>
+.hero{background:var(--red);color:var(--redink);position:relative;overflow:hidden}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(46px,8.4vw,112px);font-weight:900;line-height:.95}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);max-width:36em;margin:22px 0 0}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero .ctas .solid{background:#141010;border-color:#141010;color:#fff}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:2px solid rgba(255,255,255,.55)}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.35);font-size:15px}
+.facts b{font-weight:600}
+.facts span{text-align:right;opacity:.92}
+.side{display:grid;gap:22px}
+.photo{position:relative;width:clamp(150px,18vw,220px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:5px solid #fff;background:#141010;box-shadow:10px 10px 0 #141010}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo span{display:none;position:absolute;inset:0;place-items:center;font:900 54px Archivo,sans-serif;color:#fff}
+.photo.none span{display:grid}
+.hero svg.print{position:absolute;inset:0;width:100%;height:100%;opacity:.13;pointer-events:none}
+@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero band" id="top">
+  <svg class="print" id="heroPrint" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div>
+      <h1>Enock Acquah Adomanu</h1>
+      <p class="lede">Software engineering student and founder in Kigali. I build products people actually use: AI health check-ins, booking systems on WhatsApp, cheaper money transfers for students, and web platforms for the businesses I help run.</p>
+      <div class="ctas">
+        <a class="btn solid" href="#work">See my work</a>
+        <a class="btn" href="https://www.linkedin.com/in/adomanu-acq">LinkedIn</a>
+        <a class="btn" href="https://github.com/acquahhh">GitHub</a>
+      </div>
+    </div>
+    <div class="side">
+    <div class="photo" id="photo"><img src="me.jpg" alt="Enock Acquah Adomanu" onerror="this.parentNode.classList.add('none');this.remove()"><span>EA</span></div>
+    <ul class="facts">
+      <li><b>Studying</b><span>BSc Software Engineering, ALU</span></li>
+      <li><b>Standing</b><span>First Class</span></li>
+      <li><b>Scholar</b><span>Mastercard Foundation</span></li>
+      <li><b>Building</b><span>AfyaPulse Check, Sika-bridge</span></li>
+      <li><b>From</b><span>Labadi, Accra → Kigali</span></li>
+    </ul>
+    </div>
+  </div>
+</header>
+
+<style>
+.tl-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:22px}
+.tl-head p{margin:0;color:var(--mute);max-width:34em}
+.tl{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);row-gap:10px;column-gap:18px;align-items:center}
+.tl .axis{grid-column:2;position:relative;height:22px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
+.tl .axis span{position:absolute;bottom:4px;transform:translateX(-50%);white-space:nowrap}
+.tl .who{font-size:15px;line-height:1.3}
+.tl .who b{display:block;font-weight:600}
+.tl .who small{color:var(--mute);font-size:13px}
+.tl .track{position:relative;height:30px;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),var(--line) calc(20% - 1px) 20%)}
+.tl .bar{position:absolute;top:3px;bottom:3px;border-radius:4px;background:var(--ink)}
+.tl .bar.red{background:var(--red)}
+.tl .bar.open::after{content:"";position:absolute;right:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--gold);border:2px solid var(--bg)}
+.tl .bar.plan{background:repeating-linear-gradient(135deg,var(--red) 0 6px,transparent 6px 11px);border:2px solid var(--red)}
+.today{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--gold)}
+.tl .tcol{grid-column:2;position:relative;height:0}
+.tl .tcol span{position:absolute;top:2px;transform:translateX(-50%);font-size:13px;font-weight:600;white-space:nowrap;background:var(--gold);color:#141010;padding:1px 8px;border-radius:99px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:30px;font-size:14px;color:var(--mute)}
+.key i{display:inline-block;width:22px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+@media(max-width:600px){.tl{grid-template-columns:minmax(0,1fr)}.tl .axis,.tl .tcol{grid-column:1}.tl .who{margin-top:8px}.tl .axis span:nth-child(even){display:none}}
+</style>
+<section class="band" aria-labelledby="tl-title">
+  <div class="wrap">
+    <div class="tl-head">
+      <h2 id="tl-title">Three years, overlapping tracks</h2>
+      <p>Teaching, studying, leading and building have always overlapped for me. Each bar is drawn to true time scale.</p>
+    </div>
+    <div class="tl" id="tl"></div>
+    <div class="key"><span><i style="background:var(--red)"></i>Founding and building</span><span><i style="background:var(--ink)"></i>Roles and study</span><span><i style="background:repeating-linear-gradient(135deg,var(--red) 0 4px,transparent 4px 7px);border:1px solid var(--red)"></i>Ahead</span><span><i style="background:var(--gold);width:10px;border-radius:50%"></i>Still going</span></div>
+  </div>
+</section>
+
+<style>
+.work{background:var(--card);border-block:1px solid var(--line)}
+.work-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:26px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+.proj{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.proj svg{display:block;width:100%;height:170px;background:var(--red)}
+.shot{position:relative;height:170px;overflow:hidden;background:var(--red)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.proj .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.proj h3{font-size:23px;font-weight:800}
+.proj .role{font-size:14px;color:var(--mute);margin-top:-4px}
+.proj p{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.status{align-self:flex-start;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--gold);color:#141010}
+.status.done{background:var(--ink);color:var(--bg)}
+.proj .repo{font-size:14px;font-weight:600;text-underline-offset:3px;overflow-wrap:anywhere}
+.empty{display:none;color:var(--mute)}
+</style>
+<section class="band work" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="work-head">
+      <h2 id="work-title">Things I've built</h2>
+      <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty">Nothing in this group yet.</p>
+  </div>
+</section>
+
+<style>
+.exp .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px;margin-top:28px}
+.exp h3{font-size:22px;font-weight:800;margin-bottom:6px}
+.job{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 18px;padding:16px 0;border-top:1px solid var(--line)}
+.job time{font-size:14px;color:var(--mute);white-space:nowrap;padding-top:2px;min-width:8.5em}
+.job b{display:block;font-weight:600}
+.job span{color:var(--mute);font-size:15px}
+.job p{margin:6px 0 0;font-size:15px}
+@media(max-width:800px){.exp .cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band exp" id="experience" aria-labelledby="exp-title">
+  <div class="wrap">
+    <h2 id="exp-title">Where I've worked and led</h2>
+    <div class="cols">
+      <div>
+        <h3>Roles</h3>
+        <div class="job"><time>Jun 2026 – now</time><div><b>Co-founder, Company Secretary and Head of Media</b><span>A &amp; Tee Explore Ltd, Kigali</span><p>Registered student travel and experiences company for East Africa adventures. I built its web platform and booking tools and run its media.</p></div></div>
+        <div class="job"><time>Jun 2025 – now</time><div><b>Chief Technology Officer</b><span>Tech Access Forum</span><p>Lead the technical side, including the forum's online voting platform.</p></div></div>
+        <div class="job"><time>Apr – Dec 2025</time><div><b>Campus Ambassador</b><span>Absa</span></div></div>
+        <div class="job"><time>Oct 2023 – Jan 2025</time><div><b>Teacher, Maths, Science and IT</b><span>Dewar's Preparatory School, Ghana</span></div></div>
+      </div>
+      <div>
+        <h3>Leadership and community</h3>
+        <div class="job"><time>2026</time><div><b>Speaker</b><span>Elevate Leadership Conference</span></div></div>
+        <div class="job"><time>2026</time><div><b>Candidate, ALU Alive Head</b><span>ALU SRC elections 2026/27</span></div></div>
+        <div class="job"><time>2026</time><div><b>Volunteer</b><span>African Leadership University</span><p>May and September intake orientation, and immigration support for new students.</p></div></div>
+        <div class="job"><time>Ongoing</time><div><b>Girls' education</b><span>Community support</span><p>Led integration on a six-person peer learning platform for girls' education.</p></div></div>
+        <h3 style="margin-top:28px">Education</h3>
+        <div class="job"><time>2026 – 2028</time><div><b>BSc Software Engineering</b><span>African Leadership University, Kigali</span><p>First Class standing. Mastercard Foundation Scholar.</p></div></div>
+        <div class="job"><time>Completed</time><div><b>ALX Pathway Foundations</b><span>ALX Africa</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.skills{background:#141010;color:#f6efe9}
+.skills .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px 36px;margin-top:28px}
+.skills h3{font-size:19px;font-weight:800;color:var(--gold);margin-bottom:12px}
+.skills ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.skills li{padding:5px 12px;border:1px solid rgba(255,255,255,.28);border-radius:99px;font-size:15px;white-space:nowrap}
+.certs{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.cert{border-top:3px solid var(--red);padding-top:12px}
+.cert b{display:block;font-family:Archivo,sans-serif;font-size:18px}
+.cert span{color:#b7aba4;font-size:15px}
+</style>
+<section class="band skills" id="skills" aria-labelledby="sk-title">
+  <div class="wrap">
+    <h2 id="sk-title">What I work with</h2>
+    <div class="cols">
+      <div><h3>Frontend</h3><ul><li>React</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>TanStack Start</li><li>Next.js</li><li>HTML, CSS, JS</li></ul></div>
+      <div><h3>Backend and data</h3><ul><li>Python</li><li>FastAPI</li><li>Django</li><li>Node.js</li><li>Supabase</li><li>PostgreSQL</li><li>MySQL</li><li>Prisma</li><li>pgvector</li></ul></div>
+      <div><h3>AI and messaging</h3><ul><li>WhatsApp Cloud API</li><li>Workers AI</li><li>OpenRouter</li><li>Sentence embeddings</li><li>MATLAB</li></ul></div>
+      <div><h3>Ship and run</h3><ul><li>Vercel</li><li>Cloudflare Workers</li><li>GitHub Pages</li><li>Git</li><li>Linux and WSL</li><li>Wokwi</li></ul></div>
+    </div>
+    <div class="certs">
+      <div class="cert"><b>Financial Planning</b><span>University of Illinois</span></div>
+      <div class="cert"><b>AI Career Essentials</b><span>ALX Africa</span></div>
+      <div class="cert"><b>Languages</b><span>English (fluent), French (conversational)</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--red);color:var(--redink)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+.contact h2{font-size:clamp(38px,6vw,72px)}
+.contact p{font-size:18px;max-width:30em;margin:18px 0 0}
+.chan{list-style:none;margin:0;padding:0;border-top:2px solid rgba(255,255,255,.55)}
+.chan li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.35);flex-wrap:wrap}
+.chan a{font-weight:600;text-underline-offset:4px;overflow-wrap:anywhere}
+.copy{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid #fff;background:transparent;color:#fff;cursor:pointer}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;max-width:1240px;margin:0 auto}
+@media(max-width:800px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact" aria-labelledby="ct-title">
+  <div class="wrap">
+    <div>
+      <h2 id="ct-title">Let's build something.</h2>
+      <p>I'm looking for a paid web development internship from May to September 2027, in France, Germany, Canada or remote. I'm also open to freelance builds and collaborations.</p>
+    </div>
+    <ul class="chan">
+      <li><span>Email</span><span><a href="mailto:e.adomanu@alustudent.com">e.adomanu@alustudent.com</a></span><button class="copy" id="copyMail" type="button">Copy email</button></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/adomanu-acq">in/adomanu-acq</a></li>
+      <li><span>GitHub</span><a href="https://github.com/acquahhh">@acquahhh</a></li>
+      <li><span>X</span><a href="https://x.com/acquahhh">@acquahhh</a></li>
+    </ul>
+  </div>
+</section>
+<footer><span>© 2026 Enock Acquah Adomanu</span><span>Kigali, Rwanda · Accra, Ghana</span></footer>
+
+<script>
+{
+const NOW = new Date(2026, 11, 10);
+const A0 = new Date(2023, 8, 1), A1 = new Date(2029, 0, 1);
+const span = A1 - A0;
+const pct = d => ((d - A0) / span * 100).toFixed(2);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const roles = [
+  {who:"Teacher", where:"Dewar's Preparatory School", s:[2023,9], e:[2025,0]},
+  {who:"Campus Ambassador", where:"Absa", s:[2025,3], e:[2025,11]},
+  {who:"CTO", where:"Tech Access Forum", s:[2025,5], open:true},
+  {who:"BSc Software Engineering", where:"ALU, Kigali", s:[2026,0], e:[2028,10], study:true},
+  {who:"Co-founder", where:"A & Tee Explore Ltd", s:[2026,5], open:true, red:true}
+];
+
+const tl = document.getElementById('tl');
+let html = '<div class="axis">' + [2024,2025,2026,2027,2028].map(y => `<span style="left:${pct(new Date(y,0,1))}%">${y}</span>`).join('') + '</div>';
+html += `<div class="tcol"><span style="left:${pct(NOW)}%">Today</span></div>`;
+for (const r of roles) {
+  const s = new Date(r.s[0], r.s[1], 1);
+  const e = r.open ? NOW : new Date(r.e[0], r.e[1] + 1, 0);
+  const l = +pct(s), w = Math.max(+pct(e) - l, 1.2);
+  let bars = '';
+  if (r.study) {
+    const w1 = +pct(NOW) - l;
+    bars = `<div class="bar" style="left:${l}%;width:${w1}%"></div><div class="bar plan" style="left:${l + w1}%;width:${+pct(e) - l - w1}%"></div>`;
+  } else {
+    bars = `<div class="bar${r.red ? ' red' : ''}${r.open ? ' open' : ''}" style="left:${l}%;width:${w}%"></div>`;
+  }
+  html += `<div class="who"><b>${esc(r.who)}</b><small>${esc(r.where)}</small></div><div class="track">${bars}<div class="today" style="left:${pct(NOW)}%"></div></div>`;
+}
+tl.innerHTML = html;
+
+const projects = [
+  {t:"AfyaPulse Check", cat:"ai", role:"Founder and builder", st:"Building",
+   d:"AI-powered weekly check-in calls for people living with hypertension and diabetes. Each call turns into a structured report the hospital can act on.",
+   tags:["AI voice","Health","Hospital reports"], repo:"acquahhh/afyapulse"},
+  {t:"Sika-bridge", cat:"fintech", role:"Founder and builder", st:"Building",
+   d:"Cheaper money transfers for international students in Rwanda, starting with Ghana and Nigeria. The sender pays in by MoMo at home and the recipient is paid out locally, so no money crosses the border.",
+   tags:["Fintech","Mobile money","Remittance"], repo:"acquahhh/Sika-bridge"},
+  {t:"Personal WhatsApp AI assistant", cat:"ai", role:"Solo build", st:"Built",
+   d:"A WhatsApp assistant built from scratch with semantic search over its own knowledge base, an escalation queue, draft approvals and a full admin dashboard.",
+   tags:["FastAPI","React","Supabase + pgvector","WhatsApp API"], repo:"acquahhh/enock-whatsapp-ai"},
+  {t:"A & Tee Explore platform", cat:"web", role:"Co-founder, lead developer", st:"Built",
+   d:"The travel company's booking and content platform. I moved it off a no-code builder into a self-hosted repo and made sign-in work on any domain.",
+   tags:["TanStack Start","React 19","Tailwind 4","Supabase"], live:"https://atee.website"},
+  {t:"WhatsApp booking assistant", cat:"ai", role:"Lead developer", st:"MVP",
+   d:"Customers book A & Tee Explore trips by chatting on WhatsApp. Designed to run at zero cost on free tiers.",
+   tags:["TypeScript","Cloudflare Workers","Workers AI"]},
+  {t:"Visionaries Marketplace", cat:"web", role:"Builder", st:"Built",
+   d:"Farm-to-table online market for Kigali with an MTN MoMo payment flow.",
+   tags:["E-commerce","MTN MoMo"]},
+  {t:"Student Finance Tracker", cat:"web", role:"Coursework", st:"Built",
+   d:"A responsive budgeting app for students, built without frameworks: dashboard, records, add and edit, settings, with a sidebar on desktop and tab bar on mobile.",
+   tags:["HTML","CSS","JavaScript","GitHub Pages"], repo:"acquahhh/Student-Finance-Tracker", live:"https://acquahhh.github.io/Student-Finance-Tracker/"},
+];
+const cats = [["all","All"],["web","Web"],["ai","AI"],["fintech","Fintech"]];
+
+function seed(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0)%2147483646+1}
+function art(name){
+  let s = seed(name); const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const kind = Math.floor(r() * 4); let g = '';
+  const W = 400, H = 150;
+  if (kind === 0) { for (let x = -20; x < W; x += 26) for (let y = -10; y < H; y += 26) { const k = r(); g += k < .5 ? `<circle cx="${x + 13}" cy="${y + 13}" r="${4 + k * 14}"/>` : `<rect x="${x + 5}" y="${y + 5}" width="16" height="16" transform="rotate(45 ${x + 13} ${y + 13})"/>`; } }
+  else if (kind === 1) { for (let i = 0; i < 9; i++) { const cx = r() * W, cy = r() * H, rr = 20 + r() * 50; g += `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="none" stroke-width="${3 + r() * 8}"/>`; } }
+  else if (kind === 2) { for (let x = 0; x < W; x += 40) { const h = 30 + r() * 110; g += `<path d="M${x} ${H}V${H - h}q20 -24 40 0V${H}z"/>`; } }
+  else { for (let y = 0; y < H; y += 22) { let d = `M0 ${y}`; for (let x = 0; x <= W; x += 20) d += `L${x} ${y + (x / 20 % 2 ? 10 : 0)}`; g += `<path d="${d}" fill="none" stroke-width="5"/>`; } for (let i = 0; i < 4; i++) g += `<circle cx="${r() * W}" cy="${r() * H}" r="${8 + r() * 10}" fill="var(--gold)" stroke="none"/>`; }
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#141010" stroke="#141010" opacity=".85">${g}</g></svg>`;
+}
+
+function preview(p){
+  const src = p.live ? 'https://image.thum.io/get/width/800/crop/600/' + p.live : p.repo ? 'https://opengraph.githubassets.com/1/' + p.repo : '';
+  if (!src) return art(p.t);
+  return `<div class="shot">${art(p.t)}<img src="${esc(src)}" alt="Preview of ${esc(p.t)}" loading="lazy" onerror="this.remove()"></div>`;
+}
+const grid = document.getElementById('grid'), empty = document.getElementById('empty'), filters = document.getElementById('filters');
+let cur = 'all';
+try { cur = localStorage.getItem('pf-filter') || 'all'; } catch (e) {}
+if (!cats.some(c => c[0] === cur)) cur = 'all';
+function render(){
+  filters.innerHTML = cats.map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${n}</button>`).join('');
+  const list = projects.filter(p => cur === 'all' || p.cat === cur);
+  grid.innerHTML = list.map(p => `<article class="proj">${p.live ? `<a href="${esc(p.live)}" aria-label="Open ${esc(p.t)}">${preview(p)}</a>` : preview(p)}<div class="body"><span class="status${p.st === 'Built' ? ' done' : ''}">${esc(p.st)}</span><h3>${esc(p.t)}</h3><div class="role">${esc(p.role)}</div><p>${esc(p.d)}</p>${p.live ? `<a class="repo" href="${esc(p.live)}">Visit live site →</a>` : ''}${p.repo ? `<a class="repo" href="https://github.com/${esc(p.repo)}">github.com/${esc(p.repo)}</a>` : ''}<div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div></div></article>`).join('');
+  empty.style.display = list.length ? 'none' : 'block';
+  grid.querySelectorAll('.proj').forEach((c, i) => { c.classList.add('enter'); c.style.animationDelay = (i * 70) + 'ms'; });
+}
+filters.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.k; try { localStorage.setItem('pf-filter', cur); } catch (err) {} render(); });
+render();
+
+const hp = document.getElementById('heroPrint');
+function heroDraw(){
+  const W = hp.clientWidth, H = hp.clientHeight; let g = '';
+  for (let x = 0; x < W + 180; x += 60) for (let y = 0; y < H + 180; y += 60) {
+    const odd = (x / 60 + y / 60) % 2;
+    g += odd ? `<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="#fff" stroke-width="5"/><circle cx="${x}" cy="${y}" r="4" fill="#fff"/>` : `<rect x="${x - 9}" y="${y - 9}" width="18" height="18" fill="#141010" transform="rotate(45 ${x} ${y})"/>`;
+  }
+  hp.innerHTML = '<g>' + g + '</g>';
+}
+const heroRO = new ResizeObserver(heroDraw); heroRO.observe(hp);
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealEls = [document.getElementById('tl'), ...document.querySelectorAll('.tl-head, .key, .work-head, .exp h2, .job, .skills h2, .skills .cols > div, .cert, .contact h2, .contact p, .chan li')];
+if (reduce || !('IntersectionObserver' in window)) { revealEls.forEach(el => el.classList.add('in')); }
+else {
+  revealEls.forEach(el => { if (el.id !== 'tl') el.classList.add('rv'); });
+  const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold: .12, rootMargin: '0px 0px -40px 0px'});
+  revealEls.forEach((el, i) => { if (el.classList.contains('job') || el.matches('.chan li, .cert, .skills .cols > div')) el.style.transitionDelay = ((i % 5) * 60) + 'ms'; io.observe(el); });
+}
+document.getElementById('copyMail').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText('e.adomanu@alustudent.com'); b.textContent = 'Copied'; }
+  catch (err) { b.textContent = 'Select and copy above'; }
+  setTimeout(() => { b.textContent = 'Copy email'; }, 2200);
+});
+}
+</script>
+</body>
+</html>
