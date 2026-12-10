@@ -102,7 +102,7 @@ nav .links a:hover{text-decoration:underline;text-underline-offset:5px}
   <div class="wrap">
     <div>
       <h1>Enock Acquah Adomanu</h1>
-      <p class="lede">Software engineering student and founder in Kigali. I build products people actually use: AI health check-ins, booking systems on WhatsApp, cheaper money transfers for students, and web platforms for the businesses I help run.</p>
+      <p class="lede">Software engineering student and founder in Kigali. I build products people actually use: AI health check-ins for patients, a WhatsApp assistant, an online farm market, and the booking platform for the travel company I co-founded.</p>
       <div class="ctas">
         <a class="btn solid" href="#work">See my work</a>
         <a class="btn" href="https://www.linkedin.com/in/adomanu-acq">LinkedIn</a>
@@ -115,7 +115,7 @@ nav .links a:hover{text-decoration:underline;text-underline-offset:5px}
       <li><b>Studying</b><span>BSc Software Engineering, ALU</span></li>
       <li><b>Standing</b><span>First Class</span></li>
       <li><b>Scholar</b><span>Mastercard Foundation</span></li>
-      <li><b>Building</b><span>AfyaPulse Check, Sika-bridge</span></li>
+      <li><b>Building</b><span>AfyaPulse Check</span></li>
       <li><b>From</b><span>Labadi, Accra → Kigali</span></li>
     </ul>
     </div>
@@ -316,27 +316,21 @@ tl.innerHTML = html;
 const projects = [
   {t:"AfyaPulse Check", cat:"ai", role:"Founder and builder", st:"Building",
    d:"AI-powered weekly check-in calls for people living with hypertension and diabetes. Each call turns into a structured report the hospital can act on.",
-   tags:["AI voice","Health","Hospital reports"], repo:"acquahhh/afyapulse"},
-  {t:"Sika-bridge", cat:"fintech", role:"Founder and builder", st:"Building",
-   d:"Cheaper money transfers for international students in Rwanda, starting with Ghana and Nigeria. The sender pays in by MoMo at home and the recipient is paid out locally, so no money crosses the border.",
-   tags:["Fintech","Mobile money","Remittance"], repo:"acquahhh/Sika-bridge"},
+   tags:["AI voice","Health","Hospital reports"], live:"https://acquahhh.github.io/afyapulse-check/"},
   {t:"Personal WhatsApp AI assistant", cat:"ai", role:"Solo build", st:"Built",
    d:"A WhatsApp assistant built from scratch with semantic search over its own knowledge base, an escalation queue, draft approvals and a full admin dashboard.",
    tags:["FastAPI","React","Supabase + pgvector","WhatsApp API"], repo:"acquahhh/enock-whatsapp-ai"},
   {t:"A & Tee Explore platform", cat:"web", role:"Co-founder, lead developer", st:"Built",
    d:"The travel company's booking and content platform. I moved it off a no-code builder into a self-hosted repo and made sign-in work on any domain.",
    tags:["TanStack Start","React 19","Tailwind 4","Supabase"], live:"https://atee.website"},
-  {t:"WhatsApp booking assistant", cat:"ai", role:"Lead developer", st:"MVP",
-   d:"Customers book A & Tee Explore trips by chatting on WhatsApp. Designed to run at zero cost on free tiers.",
-   tags:["TypeScript","Cloudflare Workers","Workers AI"]},
   {t:"Visionaries Marketplace", cat:"web", role:"Builder", st:"Built",
    d:"Farm-to-table online market for Kigali with an MTN MoMo payment flow.",
-   tags:["E-commerce","MTN MoMo"]},
+   tags:["E-commerce","MTN MoMo"], live:"https://visionaries-alu.lovable.app"},
   {t:"Student Finance Tracker", cat:"web", role:"Coursework", st:"Built",
    d:"A responsive budgeting app for students, built without frameworks: dashboard, records, add and edit, settings, with a sidebar on desktop and tab bar on mobile.",
    tags:["HTML","CSS","JavaScript","GitHub Pages"], repo:"acquahhh/Student-Finance-Tracker", live:"https://acquahhh.github.io/Student-Finance-Tracker/"},
 ];
-const cats = [["all","All"],["web","Web"],["ai","AI"],["fintech","Fintech"]];
+const cats = [["all","All"],["web","Web"],["ai","AI"]];
 
 function seed(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0)%2147483646+1}
 function art(name){
